@@ -1,3 +1,12 @@
+## 3.0.0
+
+- Require Python 3.10+ and Django 5.2, 6.0, or 6.1. Django 4.2 and older are no longer supported.
+- Require python-slugify 9.2.1 or newer, below 10.
+- Default slugs stay on python-slugify's legacy pipeline, so slugs already stored do not change.
+- Opt in with `algorithm='modern'`. `allow_unicode`, `lowercase`, `replacements`, `regex_pattern`, `backend`, and `replacement_stage` are passed through.
+- Call python-slugify with keywords, so a future positional change cannot shift arguments.
+- Drop the removed `default_app_config` setting. Test models use `__str__`.
+
 ## 2.0.0
 
 Maintenance:

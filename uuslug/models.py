@@ -10,78 +10,78 @@ if 'testsettings' in os.environ['DJANGO_SETTINGS_MODULE']:
         name = models.CharField(max_length=100)
         slug = models.CharField(max_length=200)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self)
-            super(CoolSlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class AnotherSlug(models.Model):
         name = models.CharField(max_length=100)
         slug = models.CharField(max_length=200)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, start_no=2)
-            super(AnotherSlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class TruncatedSlug(models.Model):
         name = models.CharField(max_length=15)
         slug = models.CharField(max_length=17)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, start_no=2, max_length=17, word_boundary=False)
-            super(TruncatedSlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class SmartTruncatedSlug(models.Model):
         name = models.CharField(max_length=17)
         slug = models.CharField(max_length=17)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, start_no=2, max_length=17, word_boundary=True)
-            super(SmartTruncatedSlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class SmartTruncatedExactWordBoundarySlug(models.Model):
         name = models.CharField(max_length=19)
         slug = models.CharField(max_length=19)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, start_no=9, max_length=19, word_boundary=True)
-            super(SmartTruncatedExactWordBoundarySlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class CoolSlugDifferentSeparator(models.Model):
         name = models.CharField(max_length=100)
         slug = models.CharField(max_length=200)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, separator='_')
-            super(CoolSlugDifferentSeparator, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class TruncatedSlugDifferentSeparator(models.Model):
         name = models.CharField(max_length=15)
         slug = models.CharField(max_length=17)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self, start_no=2, max_length=17, word_boundary=False, separator='_')
-            super(TruncatedSlugDifferentSeparator, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
     class AutoTruncatedSlug(models.Model):
         """
@@ -90,9 +90,9 @@ if 'testsettings' in os.environ['DJANGO_SETTINGS_MODULE']:
         name = models.CharField(max_length=20)
         slug = models.CharField(max_length=10)
 
-        def __unicode__(self):
+        def __str__(self):
             return self.name
 
         def save(self, *args, **kwargs):
             self.slug = uuslug(self.name, instance=self)
-            super(AutoTruncatedSlug, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)

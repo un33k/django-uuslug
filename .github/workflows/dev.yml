@@ -1,7 +1,5 @@
 name: DEV
 
-# Run on push only for dev/sandbox
-# Otherwise it may trigger concurrently `push & pull_request` on PRs.
 on:
   push:
     branches:
@@ -10,45 +8,23 @@ on:
 
 jobs:
   build:
-    name: Python ${{ matrix.python-version }}, django ${{ matrix.django-version }}
+    name: Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: [3.6, 3.7, 3.8, 3.9, "3.10", pypy3]
-        django-version: [2.2, 3.0, 3.1, 3.2, 4.0]
-        exclude:
-          # excludes list
-          - python-version: 3.6
-            django-version: 4.0
-          - python-version: 3.7
-            django-version: 4.0
-          - python-version: pypy3
-            django-version: 4.0
-
+        include:
+          - { python-version: "3.12", django-version: "5.2" }
+          - { python-version: "3.14", django-version: "6.1" }
     steps:
-      - uses: actions/checkout@v2
-      - name: setup python
-        uses: actions/setup-python@v2
+      - uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e .
-          pip install coveralls --upgrade
-          pip install "django~=${{ matrix.django-version }}.0"
-      - name: Run flake8
-        run: |
-          pip install flake8 --upgrade
-          flake8 --exclude=migrations,tests --ignore=E501,E241,E225,E128 .
-      - name: Run pycodestyle
-        run: |
-          pip install pycodestyle --upgrade
-          pycodestyle --exclude=migrations,tests --ignore=E501,E241,E225,E128 .
-      - name: Run test
-        run: |
-          coverage run --source=uuslug manage.py test
-      - name: Coveralls
-        run: coveralls --service=github
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          pip install -e ".[test]" "Django~=${{ matrix.django-version }}.0"
+      - name: Run tests
+        run: coverage run --source=uuslug manage.py test

@@ -64,3 +64,6 @@ target/
 # Pipenv
 Pipfile
 Pipfile.lock
+
+.venv/
+uv.lock

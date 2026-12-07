@@ -1,2 +1,2 @@
-Django>=2.2
-python-slugify>=5.0.1
+Django>=5.2
+python-slugify>=9.2.1,<10

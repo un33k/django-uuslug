@@ -1,3 +1,3 @@
-from .uuslug import *  # noqa
+from .uuslug import slugify, uuslug
 
-default_app_config = 'uuslug.apps.AppConfig'
+__all__ = ['slugify', 'uuslug']
