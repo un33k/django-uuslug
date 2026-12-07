@@ -279,9 +279,21 @@ class AlgorithmPassthroughTestCase(TestCase):
         text = 'नमस्ते दुनिया'
         legacy = slugify(text, allow_unicode=True)
         self.assertEqual(slugify(text, allow_unicode=True, algorithm='legacy'), legacy)
+        self.assertEqual(legacy, 'नमस-त-द-न-य')
         modern = slugify(text, allow_unicode=True, algorithm='modern')
+        self.assertEqual(modern, 'नमस्ते-दुनिया')
         self.assertNotEqual(modern, legacy)
-        self.assertIn('नमस्ते', modern)
+
+    def test_uuslug_defaults_to_legacy_too(self):
+        obj = CoolSlug(name='नमस्ते दुनिया')
+        self.assertEqual(
+            uuslug(obj.name, instance=obj, allow_unicode=True),
+            'नमस-त-द-न-य',
+        )
+        self.assertEqual(
+            uuslug(obj.name, instance=obj, allow_unicode=True, algorithm='modern'),
+            'नमस्ते-दुनिया',
+        )
 
     def test_positional_arguments_still_reach_slugify(self):
         # Historical call shape: entities is the first optional positional.

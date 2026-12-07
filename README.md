@@ -10,11 +10,12 @@
 
 In short: UUSlug == (`U`nique + `U`nicode) Slug
 
-The default slug is the legacy python-slugify pipeline, so slugs you have already stored stay the same. Pass `algorithm='modern'` to opt into the modern pipeline. `allow_unicode`, `lowercase`, `replacements`, `regex_pattern`, `backend`, and `replacement_stage` are passed through.
+The default algorithm is `legacy`, and that default does not change. Slugs already stored in the database stay valid. `algorithm='modern'` is opt-in and can produce a different slug, so do not use it to regenerate stored ones.
 
 ```python
 from uuslug import slugify
 
+slugify('नमस्ते दुनिया', allow_unicode=True)  # legacy, the default
 slugify('नमस्ते दुनिया', allow_unicode=True, algorithm='modern')
 ```
 
@@ -210,7 +211,7 @@ To run the tests against the current environment:
 
 # License
 
-Released under the [MIT](LICENSE) license.
+3.0.0 is released under the [MIT](LICENSE) license.
 
 # Version
 
