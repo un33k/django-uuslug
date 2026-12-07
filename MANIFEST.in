@@ -1,7 +1,5 @@
 include LICENSE
 include README.md
 include CHANGELOG.md
+include CONTRIBUTING.md
 include manage.py
-include pep8.sh
-include requirements.txt
- 

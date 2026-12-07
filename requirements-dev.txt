@@ -1,4 +1,5 @@
-Django==4.0.1
-pycodestyle==2.7.0
-flake8==3.9.2
-twine==3.4.2
+Django>=5.2
+python-slugify>=9.2.1,<10
+coverage
+twine
+build

@@ -270,3 +270,32 @@ class SlugMaxLengthTestCase(TestCase):
 class ModelInstanceExeptionTestCase(TestCase):
     def test_uuslug_checks_for_model_instance(self):
         self.assertRaises(Exception, uuslug, 'test_slug', CoolSlug)
+
+
+class AlgorithmPassthroughTestCase(TestCase):
+    """Default output stays on the frozen legacy pipeline."""
+
+    def test_default_matches_legacy_and_modern_is_opt_in(self):
+        text = 'नमस्ते दुनिया'
+        legacy = slugify(text, allow_unicode=True)
+        self.assertEqual(slugify(text, allow_unicode=True, algorithm='legacy'), legacy)
+        self.assertEqual(legacy, 'नमस-त-द-न-य')
+        modern = slugify(text, allow_unicode=True, algorithm='modern')
+        self.assertEqual(modern, 'नमस्ते-दुनिया')
+        self.assertNotEqual(modern, legacy)
+
+    def test_uuslug_defaults_to_legacy_too(self):
+        obj = CoolSlug(name='नमस्ते दुनिया')
+        self.assertEqual(
+            uuslug(obj.name, instance=obj, allow_unicode=True),
+            'नमस-त-द-न-य',
+        )
+        self.assertEqual(
+            uuslug(obj.name, instance=obj, allow_unicode=True, algorithm='modern'),
+            'नमस्ते-दुनिया',
+        )
+
+    def test_positional_arguments_still_reach_slugify(self):
+        # Historical call shape: entities is the first optional positional.
+        self.assertEqual(slugify('a &amp; b', False), 'a-amp-b')
+        self.assertEqual(slugify('a &amp; b'), 'a-b')

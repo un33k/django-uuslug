@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-uuslug"
+dynamic = ["version"]
+description = "A Django slugify application that guarantees uniqueness and handles Unicode"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Val Neekman", email = "info@neekware.com"}]
+dependencies = [
+    "Django>=5.2",
+    "python-slugify>=9.2.1,<10",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["coverage[toml]"]
+
+[project.urls]
+Homepage = "https://github.com/un33k/django-uuslug"
+Issues = "https://github.com/un33k/django-uuslug/issues"
+Changelog = "https://github.com/un33k/django-uuslug/blob/master/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["uuslug"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "uuslug.__version__.__version__"}
+
+[tool.setuptools.package-data]
+uuslug = ["py.typed"]

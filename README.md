@@ -10,18 +10,20 @@
 
 In short: UUSlug == (`U`nique + `U`nicode) Slug
 
+The default algorithm is `legacy`, and that default does not change. Slugs already stored in the database stay valid. `algorithm='modern'` is opt-in and can produce a different slug, so do not use it to regenerate stored ones.
+
+```python
+from uuslug import slugify
+
+slugify('नमस्ते दुनिया', allow_unicode=True)  # legacy, the default
+slugify('नमस्ते दुनिया', allow_unicode=True, algorithm='modern')
+```
+
 # How to install
 
-    1. easy_install django-uuslug
-    2. pip install django-uuslug
-    3. git clone http://github.com/un33k/django-uuslug
-        a. cd django-uuslug
-        b. run python setup.py
-    4. wget https://github.com/un33k/django-uuslug/zipball/master
-        a. unzip the downloaded file
-        b. cd into django-uuslug-* directory
-        c. run python setup.py
-    5. pip install -e git+https://github.com/un33k/django-uuslug#egg=django-uuslug
+    pip install django-uuslug
+
+Requires Python 3.10+ and Django 5.2, 6.0, or 6.1. Add `uuslug` to `INSTALLED_APPS`.
 
 # How to use
 
@@ -150,12 +152,12 @@ In short: UUSlug == (`U`nique + `U`nicode) Slug
      name = models.CharField(max_length=100)
      slug = models.CharField(max_length=200)
 
-     def __unicode__(self):
+     def __str__(self):
          return self.name
 
      def save(self, *args, **kwargs):
          self.slug = uuslug(self.name, instance=self)
-         super(CoolSlug, self).save(*args, **kwargs)
+         super().save(*args, **kwargs)
 
  # Note: You can also specify the start number.
  # Example:
@@ -181,24 +183,24 @@ In short: UUSlug == (`U`nique + `U`nicode) Slug
      name = models.CharField(max_length=19)
      slug = models.CharField(max_length=10)
 
-     def __unicode__(self):
+     def __str__(self):
          return self.name
 
      def save(self, *args, **kwargs):
          self.slug = uuslug(self.name, instance=self, max_length=10)
-         super(SmartTruncatedSlug, self).save(*args, **kwargs)
+         super().save(*args, **kwargs)
 
  # If you need automatic truncation of your slug, here is an example
  class AutoTruncatedSlug(models.Model):
      name = models.CharField(max_length=19)
      slug = models.CharField(max_length=19)
 
-     def __unicode__(self):
+     def __str__(self):
          return self.name
 
      def save(self, *args, **kwargs):
          self.slug = uuslug(self.name, instance=self)
-         super(SmartTruncatedSlug, self).save(*args, **kwargs)
+         super().save(*args, **kwargs)
 ```
 
 # Running the tests
@@ -209,7 +211,7 @@ To run the tests against the current environment:
 
 # License
 
-Released under a ([BSD](LICENSE.md)) license.
+3.0.0 is released under the [MIT](LICENSE) license.
 
 # Version
 
@@ -229,6 +231,12 @@ X.Y.Z Version
 [download-image]: https://img.shields.io/pypi/dm/django-uuslug.svg
 [download-link]: https://pypi.python.org/pypi/django-uuslug
 
+# Contributing
+
+This project is issues first: we don't review unsolicited pull requests, because verifying a change against the frozen legacy slug output is the expensive part and it lands on the maintainer. If an issue is accepted, we'll fix it or welcome a pull request for it. See [CONTRIBUTING](CONTRIBUTING.md).
+
 # Sponsors
 
-[Neekware Inc.](https://github.com/neekware)
+[HeyDojo AI](https://heydojo.ai) — creator of [Dojo Workspace](https://heydojo.ai), your AI workspace for building, learning, and getting things done.
+
+🚀 Created with [Dojo](https://heydojo.ai) ⛩️
